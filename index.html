@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мини-апп</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .balance {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--tg-theme-button-color, #3390ec);
+            margin: 10px 0;
+        }
+        .btn {
+            background: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Личный кабинет</h2>
+    
+    <div class="card">
+        <div>Ваш баланс</div>
+        <div class="balance" id="balance">Загрузка...</div>
+        <div style="font-size: 14px; opacity: 0.7;">⭐ Звёзд</div>
+    </div>
+
+    <div class="card">
+        <h3>Задания</h3>
+        <p style="font-size: 14px; margin-bottom: 15px;">Подпишитесь на канал и получите 10 ⭐</p>
+        <button class="btn" onclick="window.open('https://t.me/telegram', '_blank')">Перейти в канал</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let userId = tg.initDataUnsafe?.user?.id;
+        
+        if (userId) {
+            document.getElementById('balance').innerText = "0";
+        } else {
+            document.getElementById('balance').innerText = "Ошибка";
+        }
+    </script>
+</body>
+</html>
